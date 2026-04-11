@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /New Website/
+
+Sitemap: https://www.edusofterp.com/sitemap.xml
