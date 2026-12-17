@@ -5,7 +5,7 @@ require __DIR__ . '/data.php';
 require __DIR__ . '/sections.php';
 
 const SITE = 'https://www.edusofterp.com/';
-const VER = '20261217o';
+const VER = '20261217q';
 
 $C = [
   'brand'      => 'EdusoftERP',
@@ -210,7 +210,7 @@ function footer_html() {
   foreach (['file-text', 'school', 'layers', 'book', 'shield', 'building', 'rupee', 'info'] as $x) $GLOBALS['ICONS'][$x] = true; // icons used by search results
   $soc = ''; foreach ($C['social'] as $k => $v) $soc .= '<a href="' . $v . '" target="_blank" rel="noopener" aria-label="EdusoftERP on ' . ($k === 'x-social' ? 'X (Twitter)' : ucfirst($k)) . '">' . i($k) . '</a>';
   $col = function ($t, $links) { $o = '<div class="fcol"><h3>' . $t . '</h3><ul>'; foreach ($links as $l => $h) $o .= '<li><a href="' . (str_starts_with($h, 'http') ? $h : u($h)) . '">' . $l . '</a></li>'; return $o . '</ul></div>'; };
-  $o = '<footer class="ftr"><div class="ftr-art" aria-hidden="true"></div><div class="wrap">';
+  $o = '<footer class="ftr"><div class="ftr-photo" aria-hidden="true">' . img('assets/img/photos/footer-campus.webp', '', 1920, 1280) . '</div><div class="ftr-art" aria-hidden="true"></div><div class="wrap">';
   $o .= '<div class="ftr-cta"><div><p class="ftr-tag">EdusoftERP · A Next Level Technocognos</p><h2>Run a smarter campus, starting this term.</h2></div><div class="btn-row"><a class="btn btn-accent" href="' . u('demo-request.html') . '">Book a Free Demo ' . i('arrow-right') . '</a><a class="btn btn-outline-light" href="' . u('edusofterp-pricing.html') . '">See Pricing</a></div></div>';
   $o .= '<div class="ftr-top"><div class="fbrand"><a class="flogo" href="' . u('index.html') . '">' . img('assets/img/logo.webp', 'EdusoftERP', 400, 117) . '</a>'
      . '<p>Campus management software for schools, colleges, universities and institutes — admissions to alumni, on the web and on mobile.</p>'
