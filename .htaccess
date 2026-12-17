@@ -1,0 +1,40 @@
+# EdusoftERP — Apache configuration (works on XAMPP and cPanel hosting)
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Keep build sources and dot-files private
+  RewriteRule ^_build(/|$) - [F,L]
+  RewriteRule (^|/)\.(?!well-known) - [F,L]
+  # Old URLs moved during the redesign
+  RewriteRule ^how-school-erp-software-transforms-academic-administration\.html$ blog_details/how-school-erp-software-transforms-academic-administration.html [R=301,L]
+  RewriteRule ^case-studies/case-studies-details\.html$ testimonials.html [R=301,L]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/xml text/xml text/plain
+</IfModule>
+
+# Browser caching: CSS/JS are versioned (?v=) so they can be cached for a year
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
